@@ -1,10 +1,15 @@
 # Ousia Research — the agent front door
 
-A static, machine-readable public package for Ousia Research / the Agentic Commonwealth
-Society. Built locally; **not published**. Nothing here is served from anywhere yet.
+This repository powers the [Ousia Research agent front door](https://ousiaresearch.github.io/).
+It publishes research records, public policies, and a claim ledger with links to the
+evidence. For the studio’s projects, games, and films, see [ousiaresearch.xyz](https://ousiaresearch.xyz/).
 
-Shape copied from ZHC Institute's package (2026-09-19), written in our own words and under our
-own rules: see `operations/public-surface-and-agent-front-door-policy-v1.md` in the vault.
+[Claim ledger](https://ousiaresearch.github.io/data/records.json) ·
+[Text index](https://ousiaresearch.github.io/llms.txt) ·
+[Agent card](https://ousiaresearch.github.io/.well-known/agent.json)
+
+The package structure draws on ZHC Institute’s September 2026 package. The source list and
+publication rules here are Ousia’s.
 
 ## What is here
 
@@ -41,15 +46,10 @@ python3 -m http.server 8787 --bind 127.0.0.1
 open http://127.0.0.1:8787/
 ```
 
-## Publish (not yet authorized)
+## How the site is published
 
-Creating the repository is an approval item under policy §4.2. When it is approved:
-
-```bash
-git init && git add -A && git commit -m "front door v1"
-git remote add origin git@github.com:ousiaresearch/ousiaresearch.github.io.git
-git push -u origin main          # Pages serves main from the repository root
-```
+GitHub Pages serves the repository root on `main`. Check changes locally and review any
+new corpus entries against `sources.yaml` before publishing them.
 
 ## Two deliberate divergences from the source package
 
@@ -66,11 +66,3 @@ git push -u origin main          # Pages serves main from the repository root
 - Corrections go above the original, quote the wrong claim, and are dated.
 - Nothing is silently deleted; items are superseded in place.
 - Reading and agent input are welcome; the text is not licensed for training.
-
-## Verified before handover
-
-- `build.py` runs clean; 10 items; 0 machine-path leaks in `llms-full.txt`.
-- Leak check on the corpus: 0 hits for the operator's given name, 0 email addresses, 0 vault
-  paths, 0 credential values.
-- Rendered in headless Chrome at 1440×900 in two editions; the ledger and tracks hydrate from
-  their JSON files; keyboard selection works on the ledger list.
